@@ -24,6 +24,20 @@ app.get('/api/hello', function (req, res) {
   res.json({ greeting: 'hello API' });
 });
 
+// API endpoint to get IP address, language, and software information
+app.get("/api/whoami", function (req, res) {
+  const ipaddress =
+    (req.headers["x-forwarded-for"] &&
+      req.headers["x-forwarded-for"].split(",")[0].trim()) ||
+    req.ip;
+
+  res.json({
+    ipaddress: ipaddress,
+    language: req.headers["accept-language"],
+    software: req.headers["user-agent"]
+  });
+});
+
 // listen for requests :)
 var listener = app.listen(process.env.PORT || 3000, function () {
   console.log('Your app is listening on port ' + listener.address().port);
